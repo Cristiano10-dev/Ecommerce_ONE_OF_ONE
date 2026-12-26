@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';import http from 'http';import fs from 'fs';import path from 'path';
+const s=http.createServer((q,r)=>fs.readFile('.'+q.url.split('?')[0],(e,b)=>{r.writeHead(e?404:200,{'content-type':{'.html':'text/html','.css':'text/css','.png':'image/png'}[path.extname(q.url.split('?')[0])]||'application/octet-stream'});r.end(b)})).listen(8125);
+const b=await chromium.launch();const go=async(q,w,d)=>{const g=await b.newPage({viewport:{width:w,height:900},deviceScaleFactor:d});await g.goto('http://localhost:8125/arte/laminas.html?'+q);await g.waitForFunction('window.ready');return g};
+const o={type:'jpeg',quality:84};
+let g=await go('p=arte',1440,2);await g.locator('.hero').screenshot({path:'public/arte/portada.jpg',...o});
+g=await go('p=arte&m',390,3);await g.locator('.hero').screenshot({path:'public/arte/portada-movil.jpg',...o});
+const K=['pieza','noche','roja','trucker','camo','hueso','naranja','gris','denim'];
+g=await go('p=cartas',1440,1.7);for(const i of K)await g.locator('#pic-'+i).screenshot({path:`public/gorras/${i}-cartel.jpg`,...o});
+g=await go('p=letras',2600,1);for(const i of K)await g.locator('#l-'+i).screenshot({path:`arte/salida/${i}-letras.png`,omitBackground:true});
+g=await go('p=fondos',1440,1.5);for(const i of['persiana','cierre'])await g.locator('#'+i).screenshot({path:`public/arte/${i}.jpg`,...o});
+g=await go('p=cartas',1440,1);await g.locator('#asf').screenshot({path:'arte/salida/asfalto.jpg',type:'jpeg',quality:90});
+await b.close();s.close();
