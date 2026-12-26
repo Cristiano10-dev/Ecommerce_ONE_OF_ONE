@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Cartel from '@/componentes/Cartel';
 import Escenario from '@/componentes/Escenario';
@@ -30,8 +31,9 @@ export default async function Pagina({ params }: Props) {
         <div className="compra">
           <Etiqueta nombre={gorra.nombre} como="h1" />
           <p className="importe">{gorra.vendida ? 'Vendida' : dinero(gorra.precio)}</p>
-          <p>{gorra.frase} {gorra.vendida ? 'Ya tiene dueño y no vuelve.' : 'Hay una sola.'}</p>
+          <p>{gorra.frase} {gorra.vendida ? 'Ya tiene dueño.' : 'Hay una sola.'}</p>
           <Llevar gorra={gorra} />
+          {!gorra.vendida && <p className="nota">Precio final en pesos colombianos. El envío se suma antes de pagar. <Link href="/legal/cambios">Cambios y devoluciones</Link></p>}
           <dl>
             <div><dt>Visera</dt><dd>{gorra.visera}</dd></div>
             <div><dt>Corona</dt><dd>{gorra.corona}</dd></div>

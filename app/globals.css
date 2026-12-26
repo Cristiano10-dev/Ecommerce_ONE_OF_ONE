@@ -54,7 +54,7 @@ h1, h2 { font: 800 clamp(46px, 5.1vw, 76px)/.94 var(--cartel); letter-spacing: -
 .grande .foto { flex: 1; aspect-ratio: auto; }
 .grande .foto img { width: 92%; }
 .pie { display: flex; justify-content: space-between; align-items: end; gap: 10px; padding-inline: 10px; margin-top: -38px; position: relative; }
-.precio { font: 800 32px/1 var(--cartel); white-space: nowrap; }
+.precio { font: 800 29px/1 var(--cartel); white-space: nowrap; }
 .etiqueta { display: inline-block; background: var(--rojo); color: var(--blanco); border-radius: 12px; padding: 5px 7px 9px; text-align: center; font: 800 16px/1.25 var(--cartel); transform: rotate(-3deg); box-shadow: 0 4px 8px var(--sombra-suave); }
 .etiqueta > span { display: block; }
 .etiqueta b, .etiqueta h1 { display: block; background: var(--blanco); color: var(--tinta); font: 400 30px/1.12 var(--marcador); letter-spacing: 0; padding: 3px 13px 5px; margin-top: 3px; white-space: nowrap; }
@@ -118,8 +118,23 @@ form { display: grid; gap: 22px; }
 .error { justify-self: start; background: var(--rojo); color: var(--blanco); padding: 5px 10px; font-weight: 600; }
 .aviso { background: var(--amarillo); color: var(--tinta); padding: 18px 20px; font-weight: 600; }
 
+.permiso { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; align-items: start; }
+.campo .permiso input { width: 28px; height: 28px; padding: 0; accent-color: var(--rojo); }
+.permiso a, .subrayado, .nota a, .legal a { text-decoration: underline; text-underline-offset: 3px; }
+.nota { font-size: 16px; margin-top: 16px; }
+
+.legal { background: var(--papel); color: var(--tinta); padding-block: clamp(48px, 6vw, 88px); }
+.legal .hoja { width: min(760px, 100% - 36px); margin-inline: auto; display: grid; gap: 16px; }
+.legal h1 { margin-bottom: 12px; }
+.legal h2 { font-size: 34px; line-height: 1.05; margin-top: 26px; }
+.legal ul { display: grid; gap: 8px; list-style: disc; padding-left: 22px; }
+.legal mark { background: var(--amarillo); color: var(--tinta); padding: 1px 6px; }
+.legal .borrador { background: var(--amarillo); padding: 16px 20px; font-weight: 600; }
+.legal dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding-block: 11px; border-top: 2px solid var(--linea); }
+.legal :focus-visible { outline-color: var(--azul); }
+
 .cierre { min-height: clamp(260px, 30vw, 430px); display: flex; align-items: end; background: var(--azul) url(/arte/cierre.jpg) center / cover; padding: 34px var(--borde); }
-.cierre nav { display: flex; flex-wrap: wrap; gap: 4px 34px; width: 100%; background: var(--tinta); padding: 8px 24px; font-weight: 600; }
+.cierre nav { display: flex; flex-wrap: wrap; gap: 0 30px; width: 100%; background: var(--tinta); padding: 8px 24px; font-weight: 600; }
 .cierre a { padding: 12px 0; }
 
 @media (max-width: 1100px) { .pared { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -144,14 +159,14 @@ form { display: grid; gap: 22px; }
   .pared .cartel:not(.grande) .pie { flex-direction: column; align-items: start; margin-top: -30px; padding-inline: 4px; }
   .cartel:not(.grande) .etiqueta { font-size: 13px; padding: 4px 5px 7px; }
   .cartel:not(.grande) .etiqueta b { font-size: 23px; padding-inline: 9px; }
-  .precio { font-size: 27px; }
+  .precio { font-size: 25px; }
   .filtros { gap: 8px; margin-bottom: 30px; }
   .filtros button { font-size: 20px; padding: 13px 13px 14px; }
   .filtros button:last-child { margin-left: 0; }
   .bolsa li { grid-template-columns: 118px minmax(0, 1fr) auto; gap: 14px; padding-right: 14px; }
-  .bolsa li .precio { font-size: 30px; }
+  .bolsa li .precio { font-size: 24px; }
   .recibo { padding-inline: 22px; }
-  .cierre { background-size: 140% auto; background-position: center top; background-repeat: no-repeat; min-height: 214px; padding: 0; }
+  .cierre { background-size: 140% auto; background-position: center top; background-repeat: no-repeat; padding: 150px 0 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
